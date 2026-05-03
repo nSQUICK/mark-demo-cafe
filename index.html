@@ -1,471 +1,438 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Соль — кофейня · DEMO</title>
-
-  <!-- Только разрешённые шрифты: Fraunces (opsz 144), Cormorant Garamond, JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet"
-  />
-
-  <!-- Tailwind CDN + расширенные цвета бренда -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream:  '#EFE3D2',
-            coffee: '#2B1F18',
-            wine:   '#6B2C2A',
-          },
-          fontFamily: {
-            display: ['"Fraunces"', 'serif'],
-            serif:   ['"Cormorant Garamond"', 'serif'],
-            mono:    ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-          },
-          maxWidth: {
-            shell: '1200px',
-          },
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Соль — кофейня. Место, где время чуть медленнее.</title>
+<meta name="description" content="Кофейня «Соль» — небольшая обжарка, медленный pour-over, утренние круассаны. Демо-проект." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cream:  '#FAF6EE',
+          cream2: '#F2EBDC',
+          coffee: '#1F1A14',
+          clay:   '#B8543B',
+          sage:   '#6F8E5F',
+          mute:   '#8A7F6E'
         },
-      },
-    };
-  </script>
-
-  <style>
-    /* ----------  Базовые типо-настройки  ---------- */
-    html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-    body {
-      font-family: 'Cormorant Garamond', serif;
-      background: #EFE3D2;
-      color: #2B1F18;
+        fontFamily: {
+          serif: ['Cormorant Garamond', 'serif'],
+          ui:    ['Inter Tight', 'sans-serif']
+        }
+      }
     }
-
-    /* Optical-size 144 для крупных h1 */
-    .opt-144 { font-variation-settings: "opsz" 144; }
-
-    /* Eyebrow / mono лейблы */
-    .eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(43,31,24,0.6);
-    }
-
-    /* Тонкая граница из ТЗ */
-    .hairline { border-color: rgba(43,31,24,0.12); }
-
-    /* ----------  Photo placeholder: gradient mesh «солнечное пятно»  ---------- */
-    .sun-mesh {
-      position: relative;
-      border-radius: 2px;
-      overflow: hidden;
-      background-color: #EFE3D2;
-      background-image:
-        radial-gradient(60% 55% at 28% 32%, rgba(232,183,145,0.95) 0%, rgba(232,183,145,0) 60%),
-        radial-gradient(45% 50% at 72% 22%, rgba(201,144,90,0.85)  0%, rgba(201,144,90,0)  65%),
-        radial-gradient(38% 42% at 80% 78%, rgba(107,44,42,0.55)   0%, rgba(107,44,42,0)   70%),
-        radial-gradient(55% 60% at 20% 85%, rgba(201,144,90,0.50)  0%, rgba(201,144,90,0)  70%),
-        radial-gradient(120% 90% at 50% 50%, rgba(239,227,210,0)   55%, rgba(43,31,24,0.18) 100%),
-        linear-gradient(135deg, #E8B791 0%, #C9905A 45%, #6B2C2A 100%);
-      background-blend-mode: screen, screen, multiply, screen, multiply, normal;
-      box-shadow:
-        inset 0 0 120px rgba(43,31,24,0.18),
-        inset 0 0 30px  rgba(43,31,24,0.10);
-    }
-    /* Зерно через inline-SVG turbulence */
-    .sun-mesh::after {
-      content: "";
-      position: absolute; inset: 0;
-      pointer-events: none;
-      mix-blend-mode: overlay;
-      opacity: 0.35;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.17  0 0 0 0 0.12  0 0 0 0 0.09  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-    }
-    /* Лёгкая теплая виньетка вокруг hero-блока */
-    .sun-mesh::before {
-      content: "";
-      position: absolute; inset: 0;
-      pointer-events: none;
-      background: radial-gradient(120% 80% at 50% 40%, rgba(239,227,210,0) 55%, rgba(239,227,210,0.35) 100%);
-    }
-
-    /* ----------  Меню: leaders «название.....цена»  ---------- */
-    .menu-row {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-    }
-    .menu-row .leaders {
-      flex: 1;
-      border-bottom: 1px dotted rgba(43,31,24,0.35);
-      transform: translateY(-4px);
-    }
-    .menu-row .price {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-    }
-    .price-accent { color: #6B2C2A; text-decoration: underline; text-underline-offset: 3px; }
-
-    /* ----------  Часы: рамка-карточка  ---------- */
-    .hours-card {
-      border: 1px solid #6B2C2A;
-      border-radius: 2px;
-    }
-
-    /* ----------  Форма: transparent + border-bottom  ---------- */
-    .field {
-      width: 100%;
-      background: transparent;
-      border: 0;
-      border-bottom: 1px solid #2B1F18;
-      padding: 14px 2px 10px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 18px;
-      color: #2B1F18;
-      outline: none;
-      border-radius: 0;
-    }
-    .field::placeholder { color: rgba(43,31,24,0.45); font-style: italic; }
-    .field:focus { border-bottom-color: #6B2C2A; }
-
-    .submit-text {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      background: transparent;
-      border: 0;
-      color: #2B1F18;
-      text-decoration: underline;
-      text-underline-offset: 6px;
-      cursor: pointer;
-      padding: 0;
-    }
-    .submit-text:hover { color: #6B2C2A; }
-
-    /* ----------  Nav links hover  ---------- */
-    .nav-link:hover { color: #6B2C2A; }
-
-    /* ----------  Подбор размеров заголовков (clamp для адаптива)  ---------- */
-    .h-hero    { font-size: clamp(56px, 11vw, 140px); line-height: 0.95; }
-    .h-section { font-size: clamp(44px, 7vw,  96px);  line-height: 1.0; }
-    .h-block   { font-size: clamp(28px, 3.4vw, 32px); line-height: 1.05; }
-
-    /* Секционный padding */
-    .section-pad { padding-top: 96px; padding-bottom: 96px; }
-    @media (min-width: 1024px) {
-      .section-pad { padding-top: 160px; padding-bottom: 160px; }
-    }
-
-    /* Аккуратные ссылки в навигации (mono uppercase) */
-    .nav-mono {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #2B1F18;
-    }
-  </style>
+  };
+</script>
+<style>
+  html, body { background:#FAF6EE; color:#1F1A14; font-family:'Inter Tight', sans-serif; font-weight:400; }
+  body { -webkit-font-smoothing:antialiased; }
+  .serif { font-family:'Cormorant Garamond', serif; }
+  .italic-serif { font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:400; }
+  .smallcap { font-family:'Inter Tight', sans-serif; text-transform:uppercase; letter-spacing:0.22em; font-size:11px; }
+  .rule { border-top: 1px solid rgba(31,26,20,0.18); }
+  .dropcap::first-letter {
+    font-family:'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    float: left;
+    font-size: 5.2rem;
+    line-height: 0.85;
+    padding: 0.3rem 0.8rem 0 0;
+    color: #B8543B;
+  }
+  /* parallax: hero image scales as page scrolls */
+  .hero-img { will-change: transform; transition: transform 0.05s linear; }
+  .ornament {
+    color:#B8543B; font-family:'Cormorant Garamond', serif; font-style:italic;
+    letter-spacing:0.5em;
+  }
+  .menu-thumb {
+    width:120px; height:120px; border-radius:9999px; overflow:hidden; flex:none;
+    box-shadow: 0 8px 24px rgba(31,26,20,0.12);
+  }
+  @media (min-width: 768px) { .menu-thumb { width:160px; height:160px; } }
+  .menu-row { border-bottom: 1px dotted rgba(31,26,20,0.25); }
+  .menu-row:last-child { border-bottom:none; }
+  .leader { flex:1; border-bottom: 1px dotted rgba(31,26,20,0.4); margin: 0 0.6rem 0.4rem; }
+  .pin {
+    background: #FAF6EE;
+    box-shadow: 0 12px 28px rgba(31,26,20,0.12);
+    border: 1px solid rgba(31,26,20,0.08);
+  }
+  .num-tab { font-family:'Inter Tight', sans-serif; font-variant-numeric: tabular-nums; }
+</style>
 </head>
-
 <body class="bg-cream text-coffee">
 
-  <!-- ============== NAV ============== -->
-  <header class="sticky top-0 z-40 bg-cream/85 backdrop-blur-sm border-b hairline">
-    <div class="max-w-shell mx-auto flex items-center justify-between px-6 lg:px-10 h-16">
-      <a href="#top" class="font-display font-medium" style="font-size:18px; letter-spacing:0.22em;">СОЛЬ</a>
-      <nav class="flex items-center gap-6 sm:gap-8">
-        <a href="#menu"    class="nav-link nav-mono">Меню</a>
-        <a href="#hours"   class="nav-link nav-mono">Часы</a>
-        <a href="#address" class="nav-link nav-mono">Адрес</a>
-        <a href="#booking" class="nav-link nav-mono">Бронь</a>
-      </nav>
-    </div>
-  </header>
+<!-- TOP NAV -->
+<header class="absolute top-0 inset-x-0 z-30">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-12 py-7 flex items-center justify-between text-cream">
+    <div class="serif text-2xl tracking-tight" style="letter-spacing:-0.02em;">Соль<span class="italic-serif" style="color:#B8543B;">.</span></div>
+    <nav class="hidden md:flex gap-10 smallcap text-cream/85">
+      <a href="#menu" class="hover:text-clay transition">меню</a>
+      <a href="#atmo" class="hover:text-clay transition">атмосфера</a>
+      <a href="#story" class="hover:text-clay transition">история</a>
+      <a href="#visit" class="hover:text-clay transition">зайти</a>
+    </nav>
+    <div class="smallcap text-cream/70 hidden lg:block">с&nbsp;2024</div>
+  </div>
+</header>
 
-  <!-- ============== HERO ============== -->
-  <section id="top" class="relative">
-    <div class="max-w-shell mx-auto px-6 lg:px-10 pt-20 lg:pt-28 pb-24 lg:pb-32 min-h-screen flex flex-col">
-      <p class="eyebrow">КОФЕ И ВРЕМЯ — С 2024</p>
+<!-- HERO -->
+<section class="relative h-[75vh] min-h-[560px] overflow-hidden">
+  <img id="heroImg"
+       src="https://image.pollinations.ai/prompt/cinematic%20cafe%20interior%20warm%20morning%20light%20espresso%20cup%20moody%20atmospheric%20film%20photography%20kinfolk%20style?width=2400&height=1500&seed=101&nologo=true&model=flux"
+       alt="" loading="eager"
+       class="hero-img absolute inset-0 w-full h-full object-cover" />
+  <!-- soft tint at bottom for legibility -->
+  <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(31,26,20,0.25) 0%, transparent 35%, rgba(31,26,20,0.55) 100%);"></div>
 
-      <h1 class="font-display italic font-light opt-144 h-hero mt-6 lg:mt-10 max-w-[18ch]">
-        место, где время идёт <span class="text-wine">медленнее</span>
-      </h1>
-
-      <!-- Photo placeholder: gradient mesh «солнечное пятно» -->
-      <div class="sun-mesh w-full mt-12 lg:mt-16" style="height:60vh; min-height: 360px;"></div>
-
-      <p class="font-serif italic mt-8 lg:mt-10" style="font-size:22px; color:rgba(43,31,24,0.75);">
-        эспрессо, фильтр, выпечка из соседней пекарни
-      </p>
-    </div>
-  </section>
-
-  <!-- ============== МЕНЮ ============== -->
-  <section id="menu" class="section-pad border-t hairline">
-    <div class="max-w-shell mx-auto px-6 lg:px-10">
-      <p class="eyebrow">MENU — SPRING 2026</p>
-      <h2 class="font-display italic font-light h-section mt-6 max-w-[14ch]">что мы наливаем</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-20 mt-16 lg:mt-24">
-
-        <!-- Эспрессо -->
-        <div>
-          <h3 class="font-display italic h-block mb-8">Эспрессо</h3>
-          <ul class="space-y-7">
-            <li>
-              <div class="menu-row">
-                <span class="font-serif" style="font-size:18px;">эспрессо одинарный</span>
-                <span class="leaders"></span>
-                <span class="price">220 ₽</span>
-              </div>
-              <p class="font-serif italic mt-1" style="font-size:13px; color:rgba(43,31,24,0.6);">тёмный шоколад, слива, длинное послевкусие</p>
-            </li>
-            <li>
-              <div class="menu-row">
-                <span class="font-serif" style="font-size:18px;">эспрессо двойной</span>
-                <span class="leaders"></span>
-                <span class="price">280 ₽</span>
-              </div>
-              <p class="font-serif italic mt-1" style="font-size:13px; color:rgba(43,31,24,0.6);">тот же бленд, плотнее тело, дольше пьётся</p>
-            </li>
-            <li>
-              <div class="menu-row">
-                <span class="font-serif" style="font-size:18px;">кортадо</span>
-                <span class="leaders"></span>
-                <span class="price price-accent">320 ₽</span>
-              </div>
-              <p class="font-serif italic mt-1" style="font-size:13px; color:rgba(43,31,24,0.6);">эспрессо и тёплое молоко в равных долях, без пены</p>
-            </li>
-            <li>
-              <div class="menu-row">
-                <span class="font-serif" style="font-size:18px;">флэт уайт</span>
-                <span class="leaders"></span>
-                <span class="price">370 ₽</span>
-              </div>
-              <p class="font-serif italic mt-1" style="font-size:13px; color:rgba(43,31,24,0.6);">густое молоко, тонкий слой микропены, 180 мл</p>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Фильтр -->
-        <div>
-          <h3 class="font-display italic h-block mb-8">Фильтр</h3>
-          <ul class="space-y-7">
-            <li>
-              <div class="menu-row">
-                <span class="font-serif" style="font-size:18px;">V60 · Эфиопия Йиргачеффе</span>
-                <span class="leaders"></span>
-                <span class="price">450 ₽</span>
-              </div>
-              <p class="font-serif italic mt-1" style="font-size:13px; color:rgba(43,31,24,0.6);">жасмин, чёрный чай, цедра грейпфрута</p>
-            </li>
-            <li>
-              <div class="menu-row">
-                <span class="font-serif" style="font-size:18px;">Чемекс · Колумбия Уила</span>
-                <span class="leaders"></span>
-                <span class="price price-accent">520 ₽</span>
-              </div>
-              <p class="font-serif italic mt-1" style="font-size:13px; color:rgba(43,31,24,0.6);">мёд, спелое яблоко, мягкая кислотность — наша подача</p>
-            </li>
-            <li>
-              <div class="menu-row">
-                <span class="font-serif" style="font-size:18px;">Aeropress · сезонный</span>
-                <span class="leaders"></span>
-                <span class="price">420 ₽</span>
-              </div>
-              <p class="font-serif italic mt-1" style="font-size:13px; color:rgba(43,31,24,0.6);">микролот недели — спросите у бариста</p>
-            </li>
-            <li>
-              <div class="menu-row">
-                <span class="font-serif" style="font-size:18px;">колд брю</span>
-                <span class="leaders"></span>
-                <span class="price">390 ₽</span>
-              </div>
-              <p class="font-serif italic mt-1" style="font-size:13px; color:rgba(43,31,24,0.6);">12 часов холодной экстракции, бутылка 250 мл</p>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Выпечка -->
-        <div>
-          <h3 class="font-display italic h-block mb-8">Выпечка</h3>
-          <ul class="space-y-7">
-            <li>
-              <div class="menu-row">
-                <span class="font-serif" style="font-size:18px;">круассан масляный</span>
-                <span class="leaders"></span>
-                <span class="price">260 ₽</span>
-              </div>
-              <p class="font-serif italic mt-1" style="font-size:13px; color:rgba(43,31,24,0.6);">72 часа расстойки, нормандское масло</p>
-            </li>
-            <li>
-              <div class="menu-row">
-                <span class="font-serif" style="font-size:18px;">синнабон с корицей</span>
-                <span class="leaders"></span>
-                <span class="price">340 ₽</span>
-              </div>
-              <p class="font-serif italic mt-1" style="font-size:13px; color:rgba(43,31,24,0.6);">подаём тёплым, сливочный крем сверху</p>
-            </li>
-            <li>
-              <div class="menu-row">
-                <span class="font-serif" style="font-size:18px;">морковный пирог</span>
-                <span class="leaders"></span>
-                <span class="price price-accent">380 ₽</span>
-              </div>
-              <p class="font-serif italic mt-1" style="font-size:13px; color:rgba(43,31,24,0.6);">грецкий орех, крем-чиз, без пальмового масла</p>
-            </li>
-            <li>
-              <div class="menu-row">
-                <span class="font-serif" style="font-size:18px;">банан-брэд</span>
-                <span class="leaders"></span>
-                <span class="price">290 ₽</span>
-              </div>
-              <p class="font-serif italic mt-1" style="font-size:13px; color:rgba(43,31,24,0.6);">с тёмным шоколадом и морской солью</p>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Чай -->
-        <div>
-          <h3 class="font-display italic h-block mb-8">Чай</h3>
-          <ul class="space-y-7">
-            <li>
-              <div class="menu-row">
-                <span class="font-serif" style="font-size:18px;">габа улун</span>
-                <span class="leaders"></span>
-                <span class="price">490 ₽</span>
-              </div>
-              <p class="font-serif italic mt-1" style="font-size:13px; color:rgba(43,31,24,0.6);">тайвань, молочные ноты, до пяти проливов</p>
-            </li>
-            <li>
-              <div class="menu-row">
-                <span class="font-serif" style="font-size:18px;">да хун пао</span>
-                <span class="leaders"></span>
-                <span class="price price-accent">650 ₽</span>
-              </div>
-              <p class="font-serif italic mt-1" style="font-size:13px; color:rgba(43,31,24,0.6);">скальный утёс, минеральность, тёмный мёд — флагман</p>
-            </li>
-            <li>
-              <div class="menu-row">
-                <span class="font-serif" style="font-size:18px;">дарджилинг летний</span>
-                <span class="leaders"></span>
-                <span class="price">420 ₽</span>
-              </div>
-              <p class="font-serif italic mt-1" style="font-size:13px; color:rgba(43,31,24,0.6);">второй сбор, мускатный виноград, цветочный финиш</p>
-            </li>
-            <li>
-              <div class="menu-row">
-                <span class="font-serif" style="font-size:18px;">мятный чабрец</span>
-                <span class="leaders"></span>
-                <span class="price">310 ₽</span>
-              </div>
-              <p class="font-serif italic mt-1" style="font-size:13px; color:rgba(43,31,24,0.6);">травяной сбор без кофеина, чайник 500 мл</p>
-            </li>
-          </ul>
-        </div>
-
+  <!-- bottom-left headline -->
+  <div class="absolute left-0 bottom-0 right-0 px-6 md:px-12 pb-12 md:pb-16">
+    <div class="max-w-[1280px] mx-auto">
+      <div class="md:max-w-2xl text-cream">
+        <div class="smallcap text-cream/80 mb-4">№&nbsp;01 — кофейня в&nbsp;квартале</div>
+        <h1 class="serif font-light leading-[0.92] text-5xl md:text-7xl">
+          Место,<br>
+          <span class="italic-serif" style="color:#FAF6EE;">где время —</span><br>
+          <span class="italic-serif" style="color:#FAF6EE;">чуть медленнее</span>.
+        </h1>
+        <p class="mt-6 ui text-cream/85 max-w-md text-sm md:text-base font-light leading-relaxed">
+          Маленькая обжарка, ручной pour-over, тёплый хлеб по утрам. Без громкой музыки и без срочности.
+        </p>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- ============== ЧАСЫ ============== -->
-  <section id="hours" class="section-pad border-t hairline">
-    <div class="max-w-shell mx-auto px-6 lg:px-10">
-      <h2 class="font-display italic font-light h-section">часы</h2>
+  <!-- top-right marker -->
+  <div class="absolute top-1/2 right-6 md:right-12 -translate-y-1/2 hidden md:block">
+    <div class="serif italic text-cream/85 text-lg" style="writing-mode: vertical-rl;">est. MMXXIV</div>
+  </div>
+</section>
 
-      <div class="hours-card mt-12 lg:mt-16 max-w-2xl">
-        <div class="px-8 py-8 lg:px-12 lg:py-10">
-          <dl class="divide-y hairline">
-            <div class="grid grid-cols-2 py-4 first:pt-0 last:pb-0">
-              <dt class="nav-mono">пн — чт</dt>
-              <dd class="nav-mono text-right">8:00 — 22:00</dd>
-            </div>
-            <div class="grid grid-cols-2 py-4">
-              <dt class="nav-mono">пт</dt>
-              <dd class="nav-mono text-right">8:00 — 23:00</dd>
-            </div>
-            <div class="grid grid-cols-2 py-4">
-              <dt class="nav-mono">сб</dt>
-              <dd class="nav-mono text-right">9:00 — 23:00</dd>
-            </div>
-            <div class="grid grid-cols-2 py-4">
-              <dt class="nav-mono">вс</dt>
-              <dd class="nav-mono text-right">9:00 — 21:00</dd>
-            </div>
-          </dl>
+<!-- INTRO / EDITORIAL -->
+<section class="max-w-[1280px] mx-auto px-6 md:px-12 py-28 md:py-40">
+  <div class="grid grid-cols-12 gap-8 md:gap-12">
+    <aside class="col-span-12 md:col-span-3 smallcap text-mute">
+      <div>Раздел 01</div>
+      <div class="mt-1 text-coffee">О месте</div>
+    </aside>
+
+    <div class="col-span-12 md:col-span-9 max-w-2xl">
+      <div class="ornament mb-6">·  ·  ·</div>
+      <h2 class="serif font-light text-4xl md:text-6xl leading-tight">
+        Мы открыли «Соль», когда <span class="italic-serif" style="color:#B8543B;">устали пить кофе на&nbsp;ходу</span>.
+      </h2>
+      <p class="mt-10 dropcap ui text-base md:text-lg leading-[1.85] text-coffee/85 font-light">
+        Это маленькая кофейня на двенадцать мест, в которую мы каждое утро привозим свежий хлеб и обжаренное на этой неделе зерно. Здесь pour-over варят медленно, не торопят гостей и не извиняются за тишину. У нас нет фонового радио и нет Wi-Fi-пароля на стене — за ним приходится спросить, и в этом весь смысл.
+      </p>
+      <p class="mt-6 ui text-base md:text-lg leading-[1.85] text-coffee/85 font-light">
+        Каждое зерно мы перебираем сами. Каждый круассан складываем сами. И&nbsp;да, у нас одна меню-доска, и она <span class="italic-serif" style="color:#B8543B;">меняется по сезону</span>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="bg-cream2">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-12 py-28 md:py-40">
+
+    <div class="text-center mb-16 md:mb-24">
+      <div class="smallcap text-mute">Раздел 02</div>
+      <h2 class="serif font-light text-5xl md:text-7xl mt-4">Меню — <span class="italic-serif">ровно столько, сколько нужно</span>.</h2>
+      <div class="ornament mt-8">·  ·  ·</div>
+    </div>
+
+    <!-- editorial 4-column / 2-column responsive -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 md:gap-x-20 gap-y-2">
+
+      <!-- Item 1 -->
+      <div class="menu-row py-6 flex items-center gap-6">
+        <div class="menu-thumb">
+          <img src="https://image.pollinations.ai/prompt/flat%20lay%20espresso%20shot%20artisan%20coffee%20warm%20light%20film%20photography%20top%20view?width=600&height=600&seed=111&nologo=true&model=flux" alt="" loading="lazy" class="w-full h-full object-cover" />
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-baseline">
+            <h3 class="serif font-medium text-2xl md:text-3xl">Эспрессо</h3>
+            <span class="leader"></span>
+            <span class="num-tab text-coffee/85 text-lg">180&nbsp;₽</span>
+          </div>
+          <p class="italic-serif text-coffee/65 mt-1">плотный, тёмная карамель и&nbsp;кислинка вишни</p>
         </div>
       </div>
 
-      <p class="font-serif italic mt-8" style="font-size:22px; color:rgba(43,31,24,0.75);">
-        воскресенье — день медленного утра
+      <!-- Item 2 -->
+      <div class="menu-row py-6 flex items-center gap-6">
+        <div class="menu-thumb">
+          <img src="https://image.pollinations.ai/prompt/pour%20over%20coffee%20filter%20pour%20chemex%20warm%20moody%20film%20photography%20close%20up?width=600&height=600&seed=112&nologo=true&model=flux" alt="" loading="lazy" class="w-full h-full object-cover" />
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-baseline">
+            <h3 class="serif font-medium text-2xl md:text-3xl">Pour-over</h3>
+            <span class="leader"></span>
+            <span class="num-tab text-coffee/85 text-lg">320&nbsp;₽</span>
+          </div>
+          <p class="italic-serif text-coffee/65 mt-1">сезонная Эфиопия или Колумбия, 4&nbsp;минуты</p>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="menu-row py-6 flex items-center gap-6">
+        <div class="menu-thumb">
+          <img src="https://image.pollinations.ai/prompt/flat%20white%20latte%20art%20top%20view%20warm%20cafe%20film%20photography%20cream%20foam?width=600&height=600&seed=113&nologo=true&model=flux" alt="" loading="lazy" class="w-full h-full object-cover" />
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-baseline">
+            <h3 class="serif font-medium text-2xl md:text-3xl">Флэт-уайт</h3>
+            <span class="leader"></span>
+            <span class="num-tab text-coffee/85 text-lg">280&nbsp;₽</span>
+          </div>
+          <p class="italic-serif text-coffee/65 mt-1">бархатное молоко, узор листа, без&nbsp;сахара</p>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="menu-row py-6 flex items-center gap-6">
+        <div class="menu-thumb">
+          <img src="https://image.pollinations.ai/prompt/matcha%20latte%20flat%20lay%20bright%20green%20foam%20warm%20cafe%20still%20life?width=600&height=600&seed=114&nologo=true&model=flux" alt="" loading="lazy" class="w-full h-full object-cover" />
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-baseline">
+            <h3 class="serif font-medium text-2xl md:text-3xl">Матча-латте</h3>
+            <span class="leader"></span>
+            <span class="num-tab text-coffee/85 text-lg">340&nbsp;₽</span>
+          </div>
+          <p class="italic-serif text-coffee/65 mt-1">церемониальная матча, овсяное молоко</p>
+        </div>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="menu-row py-6 flex items-center gap-6">
+        <div class="menu-thumb" style="background:#E8DEC9;">
+          <img src="https://image.pollinations.ai/prompt/croissant%20pastry%20flat%20lay%20golden%20crust%20warm%20light%20film%20photography?width=600&height=600&seed=115&nologo=true&model=flux" alt="" loading="lazy" class="w-full h-full object-cover" />
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-baseline">
+            <h3 class="serif font-medium text-2xl md:text-3xl">Круассан</h3>
+            <span class="leader"></span>
+            <span class="num-tab text-coffee/85 text-lg">220&nbsp;₽</span>
+          </div>
+          <p class="italic-serif text-coffee/65 mt-1">слоёное тесто на&nbsp;72&nbsp;часа, бретонское масло</p>
+        </div>
+      </div>
+
+      <!-- Item 6 -->
+      <div class="menu-row py-6 flex items-center gap-6">
+        <div class="menu-thumb">
+          <img src="https://image.pollinations.ai/prompt/sourdough%20bread%20toast%20avocado%20flat%20lay%20warm%20rustic%20film%20photography?width=600&height=600&seed=116&nologo=true&model=flux" alt="" loading="lazy" class="w-full h-full object-cover" />
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-baseline">
+            <h3 class="serif font-medium text-2xl md:text-3xl">Тост на&nbsp;сурдо</h3>
+            <span class="leader"></span>
+            <span class="num-tab text-coffee/85 text-lg">390&nbsp;₽</span>
+          </div>
+          <p class="italic-serif text-coffee/65 mt-1">авокадо, бурата, оливковое масло, морская соль</p>
+        </div>
+      </div>
+
+      <!-- Item 7 -->
+      <div class="menu-row py-6 flex items-center gap-6">
+        <div class="menu-thumb">
+          <img src="https://image.pollinations.ai/prompt/cinnamon%20bun%20pastry%20flat%20lay%20golden%20warm%20light%20coffee%20shop?width=600&height=600&seed=117&nologo=true&model=flux" alt="" loading="lazy" class="w-full h-full object-cover" />
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-baseline">
+            <h3 class="serif font-medium text-2xl md:text-3xl">Корица-булка</h3>
+            <span class="leader"></span>
+            <span class="num-tab text-coffee/85 text-lg">260&nbsp;₽</span>
+          </div>
+          <p class="italic-serif text-coffee/65 mt-1">шведский рецепт, корица из&nbsp;Шри-Ланки</p>
+        </div>
+      </div>
+
+      <!-- Item 8 -->
+      <div class="menu-row py-6 flex items-center gap-6">
+        <div class="menu-thumb">
+          <img src="https://image.pollinations.ai/prompt/granola%20bowl%20yogurt%20berries%20honey%20flat%20lay%20rustic%20warm%20morning?width=600&height=600&seed=118&nologo=true&model=flux" alt="" loading="lazy" class="w-full h-full object-cover" />
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-baseline">
+            <h3 class="serif font-medium text-2xl md:text-3xl">Гранола в&nbsp;йогурте</h3>
+            <span class="leader"></span>
+            <span class="num-tab text-coffee/85 text-lg">350&nbsp;₽</span>
+          </div>
+          <p class="italic-serif text-coffee/65 mt-1">домашняя овсянка, мёд, сезонные ягоды</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-16 italic-serif text-center text-coffee/55 text-lg">
+      ·  цены в&nbsp;демо-проекте — для иллюстрации меню  ·
+    </p>
+  </div>
+</section>
+
+<!-- ATMO / GALLERY -->
+<section id="atmo" class="max-w-[1280px] mx-auto px-6 md:px-12 py-28 md:py-40">
+  <div class="grid grid-cols-12 gap-8 md:gap-12 mb-16">
+    <aside class="col-span-12 md:col-span-3 smallcap text-mute">
+      <div>Раздел 03</div>
+      <div class="mt-1 text-coffee">Атмосфера</div>
+    </aside>
+    <div class="col-span-12 md:col-span-9 max-w-2xl">
+      <h2 class="serif font-light text-4xl md:text-6xl leading-tight">
+        Дерево, латунь и&nbsp;<span class="italic-serif" style="color:#B8543B;">шум кофемолки</span>.
+      </h2>
+      <p class="ui text-coffee/75 mt-6 font-light">
+        Мы старались, чтобы у каждого предмета была история — от прилавка из амурского ясеня до старой джезвы, привезённой с&nbsp;Севана.
       </p>
     </div>
-  </section>
+  </div>
 
-  <!-- ============== АДРЕС ============== -->
-  <section id="address" class="section-pad border-t hairline">
-    <div class="max-w-shell mx-auto px-6 lg:px-10">
-      <h2 class="font-display italic font-light h-section">найти</h2>
-      <p class="font-serif mt-8 lg:mt-10" style="font-size:28px;">ул. Демо, 1, любой город</p>
-      <p class="eyebrow mt-4">адрес уточняется — открытие весной 2026</p>
+  <!-- asymmetric pinterest grid -->
+  <div class="grid grid-cols-12 gap-4 md:gap-6">
+    <figure class="col-span-12 md:col-span-7 row-span-2 pin overflow-hidden">
+      <img src="https://image.pollinations.ai/prompt/cafe%20interior%20wood%20texture%20warm%20minimalist%20kinfolk%20morning%20light%20natural%20materials?width=1400&height=1800&seed=121&nologo=true&model=flux"
+           alt="" loading="lazy" class="w-full h-full object-cover" />
+      <figcaption class="serif italic text-coffee/65 px-5 py-4 text-base">прилавок · ясень, латунь, утренний свет</figcaption>
+    </figure>
+
+    <figure class="col-span-6 md:col-span-5 pin overflow-hidden">
+      <img src="https://image.pollinations.ai/prompt/barista%20hands%20espresso%20machine%20close%20up%20film%20photography%20warm%20moody?width=900&height=700&seed=122&nologo=true&model=flux"
+           alt="" loading="lazy" class="w-full h-[260px] md:h-[280px] object-cover" />
+      <figcaption class="serif italic text-coffee/65 px-5 py-4 text-base">руки бариста · 14:20</figcaption>
+    </figure>
+
+    <figure class="col-span-6 md:col-span-5 pin overflow-hidden">
+      <img src="https://image.pollinations.ai/prompt/pastries%20croissant%20flat%20lay%20morning%20light%20bakery%20golden%20warm%20rustic?width=900&height=700&seed=123&nologo=true&model=flux"
+           alt="" loading="lazy" class="w-full h-[260px] md:h-[280px] object-cover" />
+      <figcaption class="serif italic text-coffee/65 px-5 py-4 text-base">круассаны утренней печки</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="bg-coffee text-cream py-28 md:py-40">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-12 grid grid-cols-12 gap-8 md:gap-12">
+    <aside class="col-span-12 md:col-span-3 smallcap text-cream/55">
+      <div>Раздел 04</div>
+      <div class="mt-1 text-cream">История</div>
+    </aside>
+    <div class="col-span-12 md:col-span-9 max-w-3xl">
+      <div class="ornament mb-6" style="color:#B8543B;">·  ·  ·</div>
+      <blockquote class="serif text-3xl md:text-5xl leading-[1.15] font-light">
+        «Хороший кофе — это <span class="italic-serif" style="color:#B8543B;">тишина с&nbsp;запахом</span>.
+        Всё остальное — вопрос привычки».
+      </blockquote>
+      <div class="smallcap text-cream/55 mt-8">— из&nbsp;разговора у&nbsp;стойки</div>
+
+      <div class="rule my-16 opacity-30"></div>
+
+      <div class="grid grid-cols-12 gap-6 text-cream/85">
+        <div class="col-span-12 md:col-span-4">
+          <div class="serif text-5xl md:text-6xl">12</div>
+          <div class="smallcap text-cream/55 mt-2">мест</div>
+          <p class="ui font-light text-sm mt-3 leading-relaxed">Маленький зал — это правило, а&nbsp;не&nbsp;ограничение.</p>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <div class="serif text-5xl md:text-6xl">7&nbsp;дней</div>
+          <div class="smallcap text-cream/55 mt-2">обжарка</div>
+          <p class="ui font-light text-sm mt-3 leading-relaxed">Зерно &mdash; не&nbsp;старше&nbsp;недели. Иначе&nbsp;&mdash; не&nbsp;ставим.</p>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <div class="serif text-5xl md:text-6xl">04:30</div>
+          <div class="smallcap text-cream/55 mt-2">тесто на&nbsp;круассан</div>
+          <p class="ui font-light text-sm mt-3 leading-relaxed">Подъём в&nbsp;холоде. 72 часа. Без&nbsp;ускорений.</p>
+        </div>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============== БРОНЬ ============== -->
-  <section id="booking" class="section-pad border-t hairline">
-    <div class="max-w-shell mx-auto px-6 lg:px-10 max-w-3xl">
-      <p class="eyebrow">БРОНЬ — DEMO</p>
-      <h2 class="font-display italic font-light h-section mt-6">забронировать столик</h2>
-      <p class="font-serif mt-8" style="font-size:18px; max-width:52ch;">
-        два зала, 24 места. Бронь на компанию от 4 человек.
-      </p>
+<!-- VISIT -->
+<section id="visit" class="max-w-[1280px] mx-auto px-6 md:px-12 py-28 md:py-40">
+  <div class="grid grid-cols-12 gap-8 md:gap-12">
+    <aside class="col-span-12 md:col-span-3 smallcap text-mute">
+      <div>Раздел 05</div>
+      <div class="mt-1 text-coffee">Зайти</div>
+    </aside>
 
-      <!-- Форма-заглушка: НИКАКИХ action / onsubmit. Просто preventDefault на всякий случай. -->
-      <form class="mt-12 lg:mt-16 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8"
-            onsubmit="event.preventDefault();">
-        <div>
-          <label class="eyebrow block mb-2" for="f-name">имя</label>
-          <input id="f-name" class="field" type="text" placeholder="как к вам обращаться" autocomplete="off" />
-        </div>
-        <div>
-          <label class="eyebrow block mb-2" for="f-date">дата</label>
-          <input id="f-date" class="field" type="date" />
-        </div>
-        <div>
-          <label class="eyebrow block mb-2" for="f-time">время</label>
-          <input id="f-time" class="field" type="time" />
-        </div>
-        <div>
-          <label class="eyebrow block mb-2" for="f-guests">количество гостей</label>
-          <input id="f-guests" class="field" type="number" min="4" max="24" placeholder="от 4" />
+    <div class="col-span-12 md:col-span-9">
+      <h2 class="serif font-light text-4xl md:text-6xl leading-tight">
+        Заходите, <span class="italic-serif" style="color:#B8543B;">когда&nbsp;никуда не&nbsp;спешите</span>.
+      </h2>
+
+      <div class="grid grid-cols-12 gap-6 md:gap-12 mt-12">
+        <div class="col-span-12 md:col-span-4">
+          <div class="smallcap text-mute">Часы</div>
+          <div class="rule mt-3 mb-4"></div>
+          <p class="serif text-2xl">пн&nbsp;– вс</p>
+          <p class="serif text-3xl mt-1">8:00&nbsp;– 22:00</p>
+          <p class="italic-serif text-coffee/60 mt-3">круассаны до&nbsp;того, как закончатся</p>
         </div>
 
-        <div class="md:col-span-2 mt-6">
-          <button type="submit" class="submit-text">отправить</button>
+        <div class="col-span-12 md:col-span-4">
+          <div class="smallcap text-mute">Адрес</div>
+          <div class="rule mt-3 mb-4"></div>
+          <p class="serif text-2xl">демо-проект</p>
+          <p class="serif italic text-2xl mt-1" style="color:#B8543B;">любой район города</p>
+          <p class="italic-serif text-coffee/60 mt-3">в реальной кофейне здесь будет<br>конкретная улица</p>
         </div>
-      </form>
 
-      <p class="eyebrow mt-12">demo only — заявки в этой версии не отправляются</p>
+        <div class="col-span-12 md:col-span-4">
+          <div class="smallcap text-mute">Связь</div>
+          <div class="rule mt-3 mb-4"></div>
+          <p class="serif text-2xl">только лично</p>
+          <p class="italic-serif text-coffee/60 mt-3">никаких телефонов в&nbsp;демо. Заходите&nbsp;и&nbsp;зовите бариста по&nbsp;имени&nbsp;&mdash; сработает.</p>
+        </div>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============== FOOTER ============== -->
-  <footer class="border-t hairline">
-    <div class="max-w-shell mx-auto px-6 lg:px-10 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <p class="nav-mono">СОЛЬ / 2026 / DEMO BUILD</p>
-      <p class="nav-mono">СВЯЗЬ ЧЕРЕЗ БИРЖУ</p>
+<!-- FOOTER -->
+<footer class="bg-cream2 border-t border-coffee/10">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-12 py-12 grid grid-cols-12 gap-6 items-end">
+    <div class="col-span-12 md:col-span-6">
+      <div class="serif text-5xl md:text-6xl">Соль<span class="italic-serif" style="color:#B8543B;">.</span></div>
+      <p class="italic-serif text-coffee/55 mt-2">место, где время чуть медленнее</p>
     </div>
-  </footer>
+    <div class="col-span-6 md:col-span-3 smallcap text-mute">
+      демо-проект<br>
+      <span class="text-coffee">2026</span>
+    </div>
+    <div class="col-span-6 md:col-span-3 smallcap text-mute text-right">
+      без&nbsp;PII<br>
+      <span class="text-coffee">связь через биржу</span>
+    </div>
+  </div>
+</footer>
 
+<script>
+  // gentle parallax on hero
+  const hero = document.getElementById('heroImg');
+  if (hero) {
+    let raf = null;
+    window.addEventListener('scroll', () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const max = window.innerHeight * 0.75;
+        const t = Math.min(y / max, 1);
+        const scale = 1 + t * 0.15;
+        const translate = t * 40;
+        hero.style.transform = `scale(${scale}) translateY(${translate}px)`;
+        raf = null;
+      });
+    }, { passive: true });
+  }
+</script>
 </body>
 </html>
